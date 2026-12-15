@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b9ed9">
+<title>ICAN - منصة التقييمات</title>
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Arial, sans-serif; }
+  
+  body {
+    min-height:100vh;
+    background: linear-gradient(135deg,#e8f6fb 0%,#eaf7f0 50%,#e6f7f0 100%);
+    display:flex; flex-direction:column; align-items:center;
+    padding: 30px 15px;
+  }
+
+  /* الشعار النصي */
+  .logo-circle {
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(43,158,217,0.25);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    margin-bottom: 12px;
+    border: 6px solid #b8e6f5;
+  }
+  .logo-circle .ar {
+    font-size: 1.3rem; font-weight: 900; color:#2b9ed9;
+    margin-bottom: 4px;
+  }
+  .logo-circle .sub {
+    font-size: .65rem; color:#fff; background:#3fb27f;
+    padding: 2px 8px; border-radius: 20px; margin-bottom: 6px;
+  }
+  .logo-circle .en {
+    font-size: 2.3rem; font-weight: 900; color:#2b9ed9;
+    letter-spacing: 2px; line-height: 1;
+  }
+  .logo-circle .tag {
+    font-size: .58rem; color:#2b9ed9; margin-top: 5px;
+    text-align:center; line-height:1.3;
+  }
+
+  .subtitle {
+    color:#555; font-size:1rem; margin-bottom:22px; text-align:center;
+  }
+
+  .offline-badge {
+    display:none; background:#ff5a5a; color:#fff;
+    padding:8px 20px; border-radius:50px;
+    font-size:.85rem; font-weight:600; margin-bottom:16px;
+  }
+  body.offline .offline-badge { display:block; }
+
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    width:100%;
+    max-width: 1050px;
+  }
+
+  .card {
+    background:#fff;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-decoration:none;
+    color:#222;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transition: all .3s ease;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    border: 2px solid transparent;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before {
+    content:""; position:absolute; top:0; right:0; left:0; height:6px;
+    background: var(--accent, #2b9ed9);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.15);
+    border-color: var(--accent, #2b9ed9);
+  }
+  .icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; color:#1a1a1a; }
+  .card p { font-size: .9rem; color:#666; line-height:1.5; margin-bottom:16px; }
+  .btn {
+    margin-top:auto;
+    padding: 9px 24px;
+    border-radius: 50px;
+    background: var(--accent, #2b9ed9);
+    color:#fff; font-weight:600; font-size:.9rem;
+  }
+
+  .cbrs    { --accent:#2b9ed9; }
+  .asperger{ --accent:#7b2be9; }
+  .adhd    { --accent:#e97b2b; }
+  .conners { --accent:#3fb27f; }
+  .accounts{ --accent:#e92b7b; }
+
+  footer { margin-top:35px; color:#888; font-size:.82rem; text-align:center; }
+</style>
+</head>
+<body>
+
+  <!-- شعار ICAN نصي (بدون صورة) -->
+  <div class="logo-circle">
+    <div class="ar">أستطيع</div>
+    <div class="sub">لذوي الاحتياجات الخاصة</div>
+    <div class="en">ICAN</div>
+    <div class="tag">تدريب • قياس نفسي • تأهيل • استشارات</div>
+  </div>
+
+  <p class="subtitle">منصة التقييمات النفسية والتربوية — اختر الاختبار المطلوب</p>
+  <div class="offline-badge">📴 أنت غير متصل بالإنترنت</div>
+
+  <div class="grid">
+
+    <a class="card cbrs" href="https://icanminicircles2-blip.github.io/-CBRS/" target="_blank" rel="noopener">
+      <div class="icon">📋</div>
+      <h3>استبيان تقييم الطفل (CBRS)</h3>
+      <p>تقييم سلوك الطفل من خلال 6 تقديرات لكل عبارة.</p>
+      <span class="btn">ابدأ الاختبار</span>
+    </a>
+
+    <a class="card asperger" href="https://nahlamostafa469-hub.github.io/asperger-assessment/" target="_blank" rel="noopener">
+      <div class="icon">🧩</div>
+      <h3>اختبار أسبرجر</h3>
+      <p>تقييم مؤشرات طيف الأسبرجر لدى الأطفال.</p>
+      <span class="btn">ابدأ الاختبار</span>
+    </a>
+
+    <a class="card adhd" href="https://icanminicircles2-blip.github.io/ADHD/" target="_blank" rel="noopener">
+      <div class="icon">⚡</div>
+      <h3>فرط الحركة وتشتت الانتباه</h3>
+      <p>تقييم أعراض ADHD (فرط الحركة / تشتت الانتباه).</p>
+      <span class="btn">ابدأ الاختبار</span>
+    </a>
+
+    <a class="card conners" href="https://mostafapsy-sudo.github.io/conners-test/" target="_blank" rel="noopener">
+      <div class="icon">📊</div>
+      <h3>اختبار كونرز</h3>
+      <p>مقياس كونرز لتقييم السلوك واضطرابات الانتباه.</p>
+      <span class="btn">ابدأ الاختبار</span>
+    </a>
+
+    <a class="card accounts" href="https://nahlamostafa469-hub.github.io/-/" target="_blank" rel="noopener">
+      <div class="icon">👤</div>
+      <h3>الحسابات</h3>
+      <p>حسابات التقييمات وجلسات الإرشاد.</p>
+      <span class="btn">فتح الحسابات</span>
+    </a>
+
+  </div>
+
+  <footer>© ICAN — أستطيع لذوي الاحتياجات الخاصة</footer>
+
+<script>
+  // مؤشر أوفلاين بسيط
+  function updateOnline() {
+    document.body.classList.toggle('offline', !navigator.onLine);
+  }
+  window.addEventListener('online', updateOnline);
+  window.addEventListener('offline', updateOnline);
+  updateOnline();
+</script>
+</body>
+</html>
